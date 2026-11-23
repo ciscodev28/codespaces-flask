@@ -10,7 +10,6 @@ municipios_nordeste_dataset = {
     "metadados": {
         "regiao": "Nordeste",
         "pais": "Brasil",
-        "total_municipios": 30,
         "fonte_dados_populacao": "IBGE"
     },
 
@@ -33,6 +32,10 @@ municipios_nordeste_dataset = {
     }
 }
 
+def atualizar_total_municipios():
+    municipios_nordeste_dataset["metadados"]["total_municipios"] = len(
+        municipios_nordeste_dataset["municipios"]
+    )
 
 # Página inicial 
 @app.route("/")
@@ -132,6 +135,7 @@ def cadastrar_municipio():
     novo_municipio.pop("nome")
 
     municipios[nome] = novo_municipio
+    atualizar_total_municipios()
 
     return jsonify({
         "mensagem": "Município cadastrado com sucesso!",
@@ -158,6 +162,7 @@ def atualizar_municipio(nome):
         }), 400
 
     municipios[nome].update(dados)
+    atualizar_total_municipios()
 
     return jsonify({
         "mensagem": "Município atualizado com sucesso!",
@@ -177,6 +182,7 @@ def excluir_municipio(nome):
         }), 404
 
     municipios.pop(nome)
+    atualizar_total_municipios()
 
     return jsonify({
         "mensagem": "Município excluído com sucesso!"
@@ -218,6 +224,7 @@ def salvar():
         return "Esse município já está cadastrado.", 409
 
     municipios[nome] = novo_municipio
+    atualizar_total_municipios()
 
     return redirect(url_for("inicio"))
 
@@ -230,6 +237,7 @@ def excluir_pela_pagina(nome):
 
     if nome in municipios:
         municipios.pop(nome)
+        atualizar_total_municipios()
 
     return redirect(url_for("inicio"))
 

@@ -254,6 +254,7 @@
                                     <form
                                         action="{{ url_for('excluir_pela_pagina', nome=nome) }}"
                                         method="POST"
+                                        onsubmit= "return confirm("Tem certeza de que deseja exlcuir o município {{ nome }}")"
                                     >
 
                                         <button
